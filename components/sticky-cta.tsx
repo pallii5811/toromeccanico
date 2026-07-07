@@ -74,7 +74,7 @@ const StickyCTA = ({ city, onQuoteClick, whatsappContext }: Props) => {
             initial={{ y: 100 }}
             animate={{ y: 0 }}
             exit={{ y: 100 }}
-            className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-white border-t border-gray-200 shadow-2xl"
+            className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-[#030712]/95 border-t border-white/10 backdrop-blur-xl shadow-2xl"
           >
             <div className="flex items-center justify-around p-3">
               <button
@@ -88,7 +88,7 @@ const StickyCTA = ({ city, onQuoteClick, whatsappContext }: Props) => {
               
               <button
                 onClick={handleCallClick}
-                className="flex flex-col items-center gap-1 text-gray-900 hover:text-gray-700 transition-colors"
+                className="flex flex-col items-center gap-1 text-white hover:text-white/45 transition-colors"
                 aria-label="Chiamaci ora"
               >
                 <Phone size={24} />
@@ -97,7 +97,7 @@ const StickyCTA = ({ city, onQuoteClick, whatsappContext }: Props) => {
               
               <button
                 onClick={onQuoteClick}
-                className="flex flex-col items-center gap-1 text-gray-600 hover:text-gray-700 transition-colors"
+                className="flex flex-col items-center gap-1 text-white/55 hover:text-white/45 transition-colors"
                 aria-label={copy.hero.cta.quote}
               >
                 <Sparkles size={24} />
@@ -117,7 +117,7 @@ const StickyCTA = ({ city, onQuoteClick, whatsappContext }: Props) => {
             exit={{ x: 100, opacity: 0 }}
             className="fixed right-6 top-1/2 transform -translate-y-1/2 z-40 hidden md:block"
           >
-            <div className="bg-white rounded-full shadow-2xl border border-gray-200 p-2 space-y-2">
+            <div className="bg-[#0a0f1e] rounded-full shadow-2xl border border-white/10 p-2 space-y-2">
               <button
                 onClick={handleWhatsAppClick}
                 className="w-12 h-12 bg-green-500 hover:bg-green-600 text-white rounded-full flex items-center justify-center transition-colors shadow-lg"
@@ -128,7 +128,7 @@ const StickyCTA = ({ city, onQuoteClick, whatsappContext }: Props) => {
               
               <button
                 onClick={handleCallClick}
-                className="w-12 h-12 bg-gray-900 hover:bg-gray-800 text-white rounded-full flex items-center justify-center transition-colors shadow-lg"
+                className="w-12 h-12 bg-cyan-400 hover:bg-cyan-300 text-fe-dark rounded-full flex items-center justify-center transition-colors shadow-lg"
                 aria-label="Chiamaci ora"
               >
                 <Phone size={20} />

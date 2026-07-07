@@ -1,6 +1,10 @@
+'use client'
+
 import { useMemo, useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { ChevronDown, Check } from 'lucide-react'
 import { copy } from '../copy'
+import SectionHeader from './ui/section-header'
 
 type Props = {
   onQuoteClick: () => void
@@ -16,140 +20,94 @@ export default function PackagesSection({ onQuoteClick, onPackageSelect }: Props
   }, [])
 
   return (
-    <section id="packages" className="section-padding bg-gray-50">
-      <div className="container-custom">
-        <div className="max-w-3xl">
-          <div className="inline-flex items-center rounded-full border border-gray-200 bg-white px-3 py-1 text-sm text-gray-700">
-            {copy.packages.kicker}
-          </div>
-          <h2 className="mt-4 text-3xl md:text-4xl font-semibold tracking-tight text-gray-900">
-            {copy.packages.title}
-          </h2>
-          <p className="mt-4 text-lg text-gray-600 leading-relaxed">{copy.packages.subtitle}</p>
-        </div>
+    <section id="packages" className="relative section-padding overflow-hidden">
+      <div className="container-custom relative z-10">
+        <SectionHeader
+          kicker={copy.packages.kicker}
+          title={copy.packages.title}
+          subtitle={copy.packages.subtitle}
+        />
 
-        <div className="mt-10 grid lg:grid-cols-3 gap-6">
-          {copy.packages.plans.map((p) => (
-            <div
+        <div className="mt-12 grid lg:grid-cols-3 gap-5">
+          {copy.packages.plans.map((p, i) => (
+            <motion.div
               key={p.name}
-              className={`relative rounded-3xl border p-6 shadow-sm transition hover:shadow-md ${
-                p.highlight
-                  ? 'border-primary-200 bg-white'
-                  : 'border-gray-200 bg-white'
-              }`}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              className={
+                'relative rounded-2xl border p-7 transition-all duration-500 ' +
+                (p.highlight
+                  ? 'border-cyan-400/30 bg-white/[0.06] shadow-[0_0_60px_-15px_rgba(34,211,238,0.25)] scale-[1.02]'
+                  : 'border-white/10 bg-white/[0.03] hover:border-white/20 hover:bg-white/[0.05]')
+              }
             >
               {p.highlight && (
                 <div className="absolute -top-3 left-6">
-                  <span className="rounded-full bg-gray-900 px-3 py-1 text-xs font-semibold text-white shadow-sm">
+                  <span className="rounded-full bg-cyan-400 px-3 py-1 text-[11px] font-bold text-fe-dark uppercase tracking-wide">
                     {copy.packages.highlightBadge}
                   </span>
                 </div>
               )}
 
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <div className="text-sm font-semibold text-gray-900">{p.name}</div>
-                  <div className="mt-2 text-3xl font-semibold tracking-tight text-gray-900">{p.priceFrom}</div>
-                  <div className="mt-2 text-sm text-gray-600">{p.durationLine}</div>
-                </div>
-              </div>
-
-              <div className="mt-4 text-xs text-gray-500 leading-relaxed">{copy.packages.pricingNote}</div>
+              <div className="text-xs font-semibold tracking-wider text-white/40 uppercase">{p.name}</div>
+              <div className="mt-3 text-4xl font-bold text-white font-display">{p.priceFrom}</div>
+              <div className="mt-2 text-sm text-white/50">{p.durationLine}</div>
 
               <ul className="mt-6 space-y-3">
                 {p.bullets.map((b) => (
                   <li key={b} className="flex gap-3">
-                    <div className="mt-1 h-2 w-2 rounded-full bg-emerald-600" />
-                    <div className="text-sm text-gray-700 leading-relaxed">{b}</div>
+                    <Check size={16} className="mt-0.5 shrink-0 text-cyan-400" />
+                    <span className="text-sm text-white/60 leading-relaxed">{b}</span>
                   </li>
                 ))}
               </ul>
 
-              <div className="mt-7">
-                <button
-                  type="button"
-                  onClick={() => {
-                    onPackageSelect?.(p.name)
-                    onQuoteClick()
-                  }}
-                  className={`w-full rounded-xl px-4 py-3 text-sm font-semibold shadow-sm transition focus:outline-none focus:ring-4 focus:ring-gray-200 ${
-                    p.highlight
-                      ? 'bg-gray-900 text-white hover:bg-gray-800'
-                      : 'bg-gray-900 text-white hover:bg-gray-800'
-                  }`}
-                  aria-label={copy.packages.quoteCta}
-                >
-                  {copy.packages.quoteCta}
-                </button>
-              </div>
-            </div>
+              <button
+                type="button"
+                onClick={() => { onPackageSelect?.(p.name); onQuoteClick() }}
+                className={
+                  'mt-7 w-full rounded-xl px-4 py-3.5 text-sm font-semibold transition ' +
+                  (p.highlight
+                    ? 'bg-cyan-400 text-fe-dark hover:bg-cyan-300 shadow-[0_0_30px_-5px_rgba(34,211,238,0.5)]'
+                    : 'border border-white/15 bg-white/5 text-white hover:bg-white/10')
+                }
+              >
+                {copy.packages.quoteCta}
+              </button>
+            </motion.div>
           ))}
         </div>
 
-        <div className="mt-10 rounded-3xl border border-gray-200 bg-white p-6">
-          <div className="text-sm font-semibold text-gray-900">{copy.packages.comparison.title}</div>
+        <p className="mt-8 text-sm text-white/40 leading-relaxed max-w-3xl">{copy.packages.pricingNote}</p>
 
-          <div className="mt-4 overflow-x-auto">
-            <div className="min-w-[720px]">
-              <div className="grid grid-cols-4 gap-3 text-xs text-gray-500">
-                <div></div>
-                <div className="font-semibold text-gray-900">Base</div>
-                <div className="font-semibold text-gray-900">Pro</div>
-                <div className="font-semibold text-gray-900">Corporate</div>
-              </div>
-
-              <div className="mt-3 space-y-2">
-                {copy.packages.comparison.rows.map((r) => (
-                  <div key={r.label} className="grid grid-cols-4 gap-3 rounded-2xl border border-gray-100 bg-gray-50/60 px-4 py-3">
-                    <div className="text-sm font-semibold text-gray-900">{r.label}</div>
-                    <div className="text-sm text-gray-700">{r.values[0]}</div>
-                    <div className="text-sm text-gray-700">{r.values[1]}</div>
-                    <div className="text-sm text-gray-700">{r.values[2]}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
+        {/* Options */}
+        <div className="mt-10 glass-card p-6">
+          <div className="text-sm font-semibold text-white">{copy.packages.optionsTitle}</div>
+          <p className="mt-1 text-sm text-white/45">{copy.packages.optionsSubtitle}</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {copy.packages.options.map((o) => (
+              <button
+                key={o}
+                type="button"
+                onClick={() => setOpenOption((prev) => (prev === o ? null : o))}
+                className={
+                  'inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium transition ' +
+                  (openOption === o
+                    ? 'border-cyan-400/40 bg-cyan-400/10 text-cyan-300'
+                    : 'border-white/10 bg-white/5 text-white/55 hover:text-white/75')
+                }
+              >
+                {o}
+                <ChevronDown size={12} className={openOption === o ? 'rotate-180 transition' : 'transition'} />
+              </button>
+            ))}
           </div>
-        </div>
-
-        <div className="mt-10 rounded-3xl border border-gray-200 bg-white p-6">
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-            <div>
-              <div className="text-sm font-semibold text-gray-900">{copy.packages.optionsTitle}</div>
-              <div className="mt-2 text-sm text-gray-600 leading-relaxed">{copy.packages.optionsSubtitle}</div>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {copy.packages.options.map((o) => (
-                <button
-                  key={o}
-                  type="button"
-                  onClick={() => setOpenOption((prev) => (prev === o ? null : o))}
-                  className={
-                    'inline-flex items-center gap-2 rounded-full border bg-gray-50 px-3 py-1 text-xs font-medium transition ' +
-                    (openOption === o
-                      ? 'border-cyan-200 text-gray-900'
-                      : 'border-gray-200 text-gray-700 hover:border-gray-300')
-                  }
-                  aria-expanded={openOption === o}
-                >
-                  {o}
-                  <ChevronDown
-                    size={14}
-                    className={
-                      'text-gray-400 transition-transform ' +
-                      (openOption === o ? 'rotate-180' : '')
-                    }
-                    aria-hidden="true"
-                  />
-                </button>
-              ))}
-            </div>
-          </div>
-
           {openOption && optionDetails.get(openOption) && (
-            <div className="mt-4 rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700">
+            <p className="mt-4 text-sm text-white/55 rounded-xl bg-white/[0.03] border border-white/8 px-4 py-3">
               {optionDetails.get(openOption)}
-            </div>
+            </p>
           )}
         </div>
       </div>

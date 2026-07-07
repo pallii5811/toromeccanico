@@ -1,9 +1,6 @@
-import { Inter } from 'next/font/google'
 import type { ReactNode } from 'react'
 import type { Metadata } from 'next'
 import './globals.css'
-
-const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://futuroeventi.it'),
@@ -25,7 +22,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/hero/futuroeventi-hero.jpg',
+        url: '/catalog/toro-meccanico.png',
         width: 1200,
         height: 630,
         alt: 'Toro Meccanico FuturoEventi',
@@ -37,7 +34,7 @@ export const metadata: Metadata = {
     title: 'Noleggio Toro Meccanico Milano e Lombardia | Prezzi da 400€ - FuturoEventi',
     description:
       'Noleggio toro meccanico professionale a Milano, Como e Bergamo. Operatore incluso, assicurazione completa.',
-    images: ['/hero/futuroeventi-hero.jpg'],
+    images: ['/catalog/toro-meccanico.png'],
   },
   robots: {
     index: true,
@@ -49,23 +46,19 @@ export const metadata: Metadata = {
   },
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: ReactNode
-}) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="it">
       <head>
-        <title>Noleggio Toro Meccanico Milano e Lombardia | Prezzi da 400€ - FuturoEventi</title>
         <link rel="icon" href="/icon" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Syne:wght@500;600;700;800&display=swap"
+          rel="stylesheet"
+        />
       </head>
-      <body className={inter.className}>
-        {children}
-      </body>
+      <body className="font-sans antialiased">{children}</body>
     </html>
   )
 }

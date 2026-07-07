@@ -7,12 +7,15 @@ import { trackWhatsAppClick } from './tracking'
 
 type Props = {
   city: string
-  whatsappContext?: {
-    date?: string
-    eventType?: string
-    packageName?: string
-  }
+  whatsappContext?: { date?: string; eventType?: string; packageName?: string }
 }
+
+const navLinks = [
+  { href: '#toro-meccanico', label: 'Toro Meccanico' },
+  { href: '#catalogo', label: 'Catalogo' },
+  { href: '#packages', label: 'Prezzi' },
+  { href: '#faq', label: 'FAQ' },
+]
 
 export default function TopBar({ city, whatsappContext }: Props) {
   const whatsappHref = useMemo(() => {
@@ -28,46 +31,39 @@ export default function TopBar({ city, whatsappContext }: Props) {
     return `https://wa.me/${phone}?text=${message}`
   }, [city, whatsappContext?.date, whatsappContext?.eventType, whatsappContext?.packageName])
 
-  const onWhatsApp = () => {
-    trackWhatsAppClick(city)
-    window.open(whatsappHref, '_blank')
-  }
-
   return (
-    <div className="sticky top-0 z-40 border-b border-white/10 bg-gray-950/70 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-[#030712]/80 backdrop-blur-xl">
       <div className="container-custom">
         <div className="flex h-16 items-center justify-between gap-4">
           <a href="#" className="group inline-flex items-center gap-3" aria-label="FuturoEventi">
-            <div className="text-base font-semibold tracking-tight text-white">
-              <span className="bg-gradient-to-r from-cyan-200 via-violet-200 to-white bg-clip-text text-transparent">
-                FuturoEventi
-              </span>
+            <div className="text-lg font-bold tracking-tight font-display">
+              <span className="text-gradient">FUTURO EVENTI</span>
             </div>
-            <div className="hidden sm:block text-xs text-white/60">Il divertimento di domani, oggi.</div>
           </a>
 
-          <div className="hidden md:flex items-center gap-6 text-sm">
-            <a href="#packages" className="text-white/70 hover:text-white transition" aria-label="Vai a Pacchetti">
-              Pacchetti
-            </a>
-            <a href="#faq" className="text-white/70 hover:text-white transition" aria-label="Vai a FAQ">
-              FAQ
-            </a>
-          </div>
+          <nav className="hidden lg:flex items-center gap-1">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="px-3.5 py-2 text-sm text-white/50 hover:text-white transition-colors rounded-lg hover:bg-white/5"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
 
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={onWhatsApp}
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-500/90 px-4 py-2 text-sm font-semibold text-white shadow-[0_14px_40px_-18px_rgba(16,185,129,0.65)] transition hover:bg-emerald-500 focus:outline-none focus:ring-4 focus:ring-emerald-300/30"
-              aria-label="Scrivi su WhatsApp"
-            >
-              <MessageCircle size={18} aria-hidden="true" />
-              WhatsApp
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => { trackWhatsAppClick(city); window.open(whatsappHref, '_blank') }}
+            className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-4 py-2 text-sm font-semibold text-white shadow-[0_0_30px_-8px_rgba(16,185,129,0.6)] transition hover:bg-emerald-400"
+            aria-label="Scrivi su WhatsApp"
+          >
+            <MessageCircle size={18} />
+            <span className="hidden sm:inline">WhatsApp</span>
+          </button>
         </div>
       </div>
-    </div>
+    </header>
   )
 }

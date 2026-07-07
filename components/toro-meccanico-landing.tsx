@@ -6,6 +6,11 @@ import { copy } from '../copy'
 import Hero from './hero'
 import TopBar from './top-bar'
 import StickyCTA from './sticky-cta'
+import ToroSpotlight from './toro-spotlight'
+import CatalogSection from './catalog-section'
+import TechSection from './tech-section'
+import PortfolioSection from './portfolio-section'
+import ValueSection from './value-section'
 import QuoteFormSection, { focusQuoteForm } from './quote-form-section'
 import PackagesSection from './packages-section'
 import WhyItWorksSection from './WhyItWorksSection'
@@ -25,27 +30,37 @@ export default function ToroMeccanicoLanding() {
     focusQuoteForm()
   }, [])
 
+  const whatsappCtx = {
+    date: quoteContext.date,
+    eventType: quoteContext.eventType,
+    packageName,
+  }
+
   return (
-    <main className="min-h-screen">
-      <TopBar
-        city={city}
-        whatsappContext={{
-          date: quoteContext.date,
-          eventType: quoteContext.eventType,
-          packageName,
-        }}
-      />
+    <main className="min-h-screen bg-fe-dark">
+      <TopBar city={city} whatsappContext={whatsappCtx} />
 
       <Hero
         city={city}
         onCityChange={setCity}
         onQuoteClick={onQuoteClick}
-        whatsappContext={{
-          date: quoteContext.date,
-          eventType: quoteContext.eventType,
-          packageName,
-        }}
+        whatsappContext={whatsappCtx}
       />
+
+      {/* Toro Meccanico centrale con prezzi — requisito cliente */}
+      <ToroSpotlight city={city} onQuoteClick={onQuoteClick} whatsappContext={whatsappCtx} />
+
+      <div className="fe-divider" />
+
+      <CatalogSection />
+
+      <div className="fe-divider" />
+
+      <TechSection />
+
+      <ValueSection />
+
+      <PortfolioSection />
 
       <WhyItWorksSection onQuoteClick={onQuoteClick} />
 
@@ -62,84 +77,52 @@ export default function ToroMeccanicoLanding() {
 
       <HowItWorksStepper onQuoteClick={onQuoteClick} />
 
-      <section className="section-padding bg-white">
+      {/* Gallery */}
+      <section className="section-padding">
         <div className="container-custom">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center rounded-full border border-gray-200 bg-gray-50 px-3 py-1 text-sm text-gray-700">
-              Gallery
-            </div>
-            <h2 className="mt-4 text-3xl md:text-4xl font-semibold tracking-tight text-gray-900">{copy.gallery.title}</h2>
-            <p className="mt-4 text-lg text-gray-600 leading-relaxed">{copy.gallery.subtitle}</p>
+          <div className="flex items-center gap-3 mb-5">
+            <div className="accent-bar" />
+            <span className="text-xs font-bold tracking-[0.2em] uppercase text-cyan-400">Gallery</span>
           </div>
+          <h2 className="text-3xl md:text-4xl font-bold text-white font-display">{copy.gallery.title}</h2>
+          <p className="mt-3 text-white/50">{copy.gallery.subtitle}</p>
 
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 gap-3 md:gap-4">
             {copy.gallery.images.map((img) => (
-              <div key={img.src} className="relative overflow-hidden rounded-3xl border border-gray-200 bg-gray-50 aspect-[4/5]">
+              <div key={img.src} className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] aspect-[4/5] hover:border-cyan-400/20 transition-all duration-500">
                 <Image
                   src={img.src}
                   alt={img.alt}
                   fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover"
+                  sizes="(max-width: 768px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#030712]/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <SafetySection
-        city={city}
-        whatsappContext={{
-          date: quoteContext.date,
-          eventType: quoteContext.eventType,
-          packageName,
-        }}
-      />
+      <SafetySection city={city} whatsappContext={whatsappCtx} />
 
-      <FAQAccordion
-        city={city}
-        whatsappContext={{
-          date: quoteContext.date,
-          eventType: quoteContext.eventType,
-          packageName,
-        }}
-      />
+      <FAQAccordion city={city} whatsappContext={whatsappCtx} />
 
       <LocalCards onQuoteClick={onQuoteClick} />
 
-      <section className="section-padding bg-white">
-        <div className="container-custom">
-          <div className="flex items-center justify-center gap-2 text-sm text-gray-600">
-            <a href="#" className="font-semibold text-gray-900 hover:text-gray-800 transition" aria-label="Cerchi anche gonfiabili?">
-              Cerchi anche gonfiabili?
-            </a>
-            <span className="text-gray-400">•</span>
-            <span className="text-gray-500">Landing dedicata in arrivo</span>
-          </div>
+      <FinalCTA city={city} onQuoteClick={onQuoteClick} whatsappContext={whatsappCtx} />
+
+      {/* Footer */}
+      <footer className="border-t border-white/[0.06] py-10">
+        <div className="container-custom flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-white/35">
+          <div className="font-display font-bold text-gradient">FUTURO EVENTI</div>
+          <div>{copy.contact.phone} · {copy.contact.email}</div>
+          <div>© {new Date().getFullYear()} FuturoEventi · Tutti i diritti riservati</div>
         </div>
-      </section>
+      </footer>
 
-      <FinalCTA
-        city={city}
-        onQuoteClick={onQuoteClick}
-        whatsappContext={{
-          date: quoteContext.date,
-          eventType: quoteContext.eventType,
-          packageName,
-        }}
-      />
-
-      <StickyCTA
-        city={city}
-        onQuoteClick={onQuoteClick}
-        whatsappContext={{
-          date: quoteContext.date,
-          eventType: quoteContext.eventType,
-          packageName,
-        }}
-      />
+      <StickyCTA city={city} onQuoteClick={onQuoteClick} whatsappContext={whatsappCtx} />
     </main>
   )
 }

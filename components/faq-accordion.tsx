@@ -57,16 +57,16 @@ export default function FAQAccordion({ city, whatsappContext }: Props) {
   }, [query])
 
   return (
-    <section id="faq" className="section-padding bg-white">
+    <section id="faq" className="section-padding">
       <div className="container-custom">
         <div className="max-w-3xl">
-          <div className="inline-flex items-center rounded-full border border-gray-200 bg-gray-50 px-3 py-1 text-sm text-gray-700">
+          <div className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-sm text-white/45">
             {copy.faq.kicker}
           </div>
-          <h2 className="mt-4 text-3xl md:text-4xl font-semibold tracking-tight text-gray-900">
+          <h2 className="mt-4 text-3xl md:text-4xl font-semibold tracking-tight text-white">
             {copy.faq.title}
           </h2>
-          <p className="mt-4 text-lg text-gray-600 leading-relaxed">{copy.faq.subtitle}</p>
+          <p className="mt-4 text-lg text-white/55 leading-relaxed">{copy.faq.subtitle}</p>
         </div>
 
         <div className="mt-10 grid lg:grid-cols-12 gap-10 items-start">
@@ -76,7 +76,7 @@ export default function FAQAccordion({ city, whatsappContext }: Props) {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={copy.faq.searchPlaceholder}
-                className="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 shadow-sm focus:outline-none focus:ring-4 focus:ring-cyan-200/40"
+                className="w-full rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white shadow-sm focus:outline-none focus:ring-4 focus:ring-cyan-200/40"
                 aria-label={copy.faq.searchPlaceholder}
               />
             </div>
@@ -87,7 +87,7 @@ export default function FAQAccordion({ city, whatsappContext }: Props) {
                 return (
                   <div
                     key={q.question}
-                    className="rounded-2xl border border-gray-200 bg-white shadow-sm"
+                    className="rounded-2xl border border-white/10 bg-white/[0.03] shadow-sm"
                   >
                     <button
                       type="button"
@@ -96,10 +96,10 @@ export default function FAQAccordion({ city, whatsappContext }: Props) {
                       aria-expanded={isOpen}
                       aria-controls={`faq-panel-${idx}`}
                     >
-                      <span className="text-base font-semibold text-gray-900">{q.question}</span>
+                      <span className="text-base font-semibold text-white">{q.question}</span>
                       <ChevronDown
                         size={18}
-                        className={`shrink-0 text-gray-500 transition-transform ${isOpen ? 'rotate-180' : ''}`}
+                        className={`shrink-0 text-white/40 transition-transform ${isOpen ? 'rotate-180' : ''}`}
                         aria-hidden="true"
                       />
                     </button>
@@ -114,7 +114,7 @@ export default function FAQAccordion({ city, whatsappContext }: Props) {
                           transition={{ duration: 0.2 }}
                           className="overflow-hidden"
                         >
-                          <div className="px-5 pb-5 pt-0 text-gray-600 leading-relaxed">
+                          <div className="px-5 pb-5 pt-0 text-white/55 leading-relaxed">
                             {q.answer}
                           </div>
                         </motion.div>
@@ -129,13 +129,13 @@ export default function FAQAccordion({ city, whatsappContext }: Props) {
               <button
                 type="button"
                 onClick={onWhatsApp}
-                className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-gray-900 shadow-sm transition hover:shadow-md focus:outline-none focus:ring-4 focus:ring-gray-200"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:shadow-md focus:outline-none focus:ring-4 focus:ring-gray-200"
                 aria-label={copy.faq.whatsappCta}
               >
                 <MessageCircle size={18} />
                 {copy.faq.whatsappCta}
               </button>
-              <div className="text-sm text-gray-500">{copy.faq.whatsappNote}</div>
+              <div className="text-sm text-white/40">{copy.faq.whatsappNote}</div>
             </div>
           </div>
 
@@ -143,13 +143,13 @@ export default function FAQAccordion({ city, whatsappContext }: Props) {
             <div className="rounded-3xl border border-gray-200 bg-gradient-to-br from-gray-50 to-white p-6 shadow-sm">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <div className="text-sm font-semibold text-gray-900">{copy.faq.sideboxTitle}</div>
-                  <p className="mt-2 text-sm text-gray-600 leading-relaxed">{copy.faq.sideboxText}</p>
+                  <div className="text-sm font-semibold text-white">{copy.faq.sideboxTitle}</div>
+                  <p className="mt-2 text-sm text-white/55 leading-relaxed">{copy.faq.sideboxText}</p>
                 </div>
                 <div className="shrink-0">
-                  <div className="relative grid h-11 w-11 place-items-center rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden">
+                  <div className="relative grid h-11 w-11 place-items-center rounded-2xl border border-white/10 bg-white/[0.03] shadow-sm overflow-hidden">
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_25%,rgba(34,211,238,0.35),transparent_55%),radial-gradient(circle_at_75%_35%,rgba(167,139,250,0.35),transparent_60%)]" />
-                    <span className="relative text-sm font-semibold text-gray-900">FE</span>
+                    <span className="relative text-sm font-semibold text-white">FE</span>
                   </div>
                 </div>
               </div>
@@ -158,7 +158,7 @@ export default function FAQAccordion({ city, whatsappContext }: Props) {
                 {copy.faq.sideboxBullets.map((b) => (
                   <div key={b} className="flex gap-3">
                     <div className="mt-1 h-2 w-2 rounded-full bg-emerald-600" />
-                    <div className="text-sm text-gray-700">{b}</div>
+                    <div className="text-sm text-white/45">{b}</div>
                   </div>
                 ))}
               </div>
@@ -173,7 +173,7 @@ export default function FAQAccordion({ city, whatsappContext }: Props) {
                   <MessageCircle size={18} aria-hidden="true" />
                   {copy.faq.sideboxCta}
                 </button>
-                <div className="mt-3 text-xs text-gray-500">{copy.faq.sideboxMeta}</div>
+                <div className="mt-3 text-xs text-white/40">{copy.faq.sideboxMeta}</div>
               </div>
             </div>
           </div>

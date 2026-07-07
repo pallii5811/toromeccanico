@@ -26,24 +26,25 @@ const iconFor = (key: string) => {
 
 export default function WhyItWorksSection({ onQuoteClick }: Props) {
   return (
-    <section className="relative section-padding bg-[#F5F0E8]">
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-black/10 to-transparent" />
+    <section className="relative section-padding">
+      <div className="fe-divider absolute inset-x-0 top-0" />
       <div className="container-custom">
         <div className="grid lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5">
-            <div className="inline-flex items-center rounded-full border border-black/10 bg-white/70 px-3 py-1 text-sm text-gray-800 backdrop-blur">
-              {copy.whyItWorksV2.kicker}
+            <div className="flex items-center gap-3 mb-5">
+              <div className="accent-bar" />
+              <span className="text-xs font-bold tracking-[0.2em] uppercase text-cyan-400">{copy.whyItWorksV2.kicker}</span>
             </div>
-            <h2 className="mt-4 text-3xl md:text-5xl font-semibold tracking-tight text-gray-900">
+            <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white font-display">
               {copy.whyItWorksV2.title}
             </h2>
-            <p className="mt-4 text-lg text-gray-700 leading-relaxed">{copy.whyItWorksV2.subtitle}</p>
+            <p className="mt-4 text-lg text-white/55 leading-relaxed">{copy.whyItWorksV2.subtitle}</p>
 
             <div className="mt-8 space-y-3">
               {copy.whyItWorksV2.trustBullets.map((b: string) => (
                 <div key={b} className="flex gap-3">
-                  <div className="mt-2 h-2 w-2 rounded-full bg-emerald-600" />
-                  <div className="text-sm text-gray-800 leading-relaxed">{b}</div>
+                  <div className="mt-2 h-2 w-2 rounded-full bg-cyan-400" />
+                  <div className="text-sm text-white/65 leading-relaxed">{b}</div>
                 </div>
               ))}
             </div>
@@ -59,20 +60,19 @@ export default function WhyItWorksSection({ onQuoteClick }: Props) {
                   viewport={{ once: true, margin: '-80px' }}
                   transition={{ duration: 0.45, delay: idx * 0.05 }}
                   className={
-                    'group relative overflow-hidden rounded-3xl border border-black/10 bg-white/70 p-6 shadow-sm backdrop-blur transition ' +
-                    'hover:-translate-y-1 hover:shadow-[0_22px_60px_-38px_rgba(0,0,0,0.45)] ' +
-                    ''
+                    'group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur transition ' +
+                    'hover:-translate-y-1 hover:border-cyan-400/20 hover:shadow-[0_0_40px_-15px_rgba(34,211,238,0.2)]'
                   }
                 >
-                  <div className="absolute inset-0 opacity-0 transition group-hover:opacity-100 bg-gradient-to-br from-white/25 via-transparent to-emerald-200/20" />
+                  <div className="absolute inset-0 opacity-0 transition group-hover:opacity-100 bg-gradient-to-br from-cyan-400/5 via-transparent to-violet-400/5" />
 
                   <div className="relative flex items-start justify-between gap-4">
                     <div>
-                      <div className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-3 py-1 text-xs font-semibold text-gray-900">
+                      <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-cyan-300">
                         {f.badge}
                       </div>
-                      <div className="mt-4 flex items-center gap-3 text-gray-900">
-                        <div className="grid h-10 w-10 place-items-center rounded-2xl border border-black/10 bg-white shadow-sm">
+                      <div className="mt-4 flex items-center gap-3 text-white">
+                        <div className="grid h-10 w-10 place-items-center rounded-2xl border border-white/10 bg-white/5 text-cyan-400">
                           {iconFor(f.icon)}
                         </div>
                         <div className="text-base font-semibold">{f.title}</div>
@@ -80,8 +80,8 @@ export default function WhyItWorksSection({ onQuoteClick }: Props) {
                     </div>
                   </div>
 
-                  <div className="relative mt-3 text-sm text-gray-700 leading-relaxed">{f.description}</div>
-                  {f.note && <div className="relative mt-3 text-xs text-gray-600">{f.note}</div>}
+                  <div className="relative mt-3 text-sm text-white/55 leading-relaxed">{f.description}</div>
+                  {f.note && <div className="relative mt-3 text-xs text-white/40">{f.note}</div>}
                 </motion.div>
               ))}
             </div>
@@ -91,14 +91,14 @@ export default function WhyItWorksSection({ onQuoteClick }: Props) {
                 {copy.whyItWorksV2.mediaRail.map((m: (typeof copy.whyItWorksV2.mediaRail)[number]) => (
                   <div
                     key={m.label}
-                    className="group relative overflow-hidden rounded-3xl border border-cyan-200/25 bg-white/70 shadow-sm backdrop-blur transition hover:-translate-y-1 hover:border-cyan-200/60 hover:shadow-[0_22px_60px_-38px_rgba(0,0,0,0.45)]"
+                    className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition hover:-translate-y-1 hover:border-cyan-400/25 hover:shadow-[0_0_40px_-15px_rgba(34,211,238,0.2)]"
                   >
                     <div className="relative aspect-[4/5] w-full">
                       <Image src={m.src} alt={m.label} fill sizes="(max-width: 640px) 100vw, 33vw" className="object-cover" />
                       <div className="pointer-events-none absolute inset-0 opacity-15 transition group-hover:opacity-100 bg-[radial-gradient(circle_at_18%_22%,rgba(34,211,238,0.22),transparent_48%),radial-gradient(circle_at_72%_32%,rgba(167,139,250,0.18),transparent_52%)]" />
                     </div>
                     <div className="absolute inset-x-0 bottom-0 p-4">
-                      <div className="inline-flex items-center rounded-full border border-cyan-200/30 bg-white/85 px-3 py-1 text-xs font-semibold text-gray-900 backdrop-blur">
+                      <div className="inline-flex items-center rounded-full border border-cyan-400/30 bg-black/50 px-3 py-1 text-xs font-semibold text-white backdrop-blur">
                         {m.label}
                       </div>
                     </div>
@@ -111,18 +111,18 @@ export default function WhyItWorksSection({ onQuoteClick }: Props) {
               <button
                 type="button"
                 onClick={onQuoteClick}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-gray-900 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-gray-800 focus:outline-none focus:ring-4 focus:ring-gray-200"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-cyan-400 px-5 py-3 text-sm font-semibold text-fe-dark shadow-[0_0_30px_-5px_rgba(34,211,238,0.5)] transition hover:bg-cyan-300"
                 aria-label={copy.whyItWorksV2.microCta}
               >
                 {copy.whyItWorksV2.microCta}
                 <ArrowRight size={16} aria-hidden="true" />
               </button>
-              <div className="mt-3 text-xs text-gray-600">{copy.whyItWorksV2.microCtaNote}</div>
+              <div className="mt-3 text-xs text-white/40">{copy.whyItWorksV2.microCtaNote}</div>
             </div>
           </div>
         </div>
       </div>
-      <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-black/10 to-transparent" />
+      <div className="fe-divider absolute inset-x-0 bottom-0" />
     </section>
   )
 }

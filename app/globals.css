@@ -6,44 +6,58 @@
   html {
     scroll-behavior: smooth;
   }
-  
+
   body {
-    @apply bg-gray-50 text-gray-900;
+    @apply bg-fe-dark text-white antialiased;
+    background-color: #030712;
+  }
+
+  ::selection {
+    background: rgba(34, 211, 238, 0.25);
+    color: #fff;
   }
 }
 
 @layer components {
   .btn-primary {
-    @apply bg-gray-900 hover:bg-gray-800 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-gray-200;
+    @apply bg-cyan-500 hover:bg-cyan-400 text-fe-dark font-semibold py-3 px-6 rounded-xl transition-all duration-300 shadow-[0_0_30px_-5px_rgba(34,211,238,0.5)] hover:shadow-[0_0_40px_-5px_rgba(34,211,238,0.7)] transform hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-cyan-400/20;
   }
-  
+
   .btn-secondary {
-    @apply bg-white hover:bg-gray-50 border border-gray-200 text-gray-900 font-semibold py-3 px-6 rounded-xl transition-all duration-200 shadow-sm hover:shadow-md focus:outline-none focus:ring-4 focus:ring-gray-200;
+    @apply bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 backdrop-blur focus:outline-none focus:ring-4 focus:ring-white/10;
   }
-  
+
   .btn-whatsapp {
-    @apply bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-green-200;
+    @apply bg-emerald-500 hover:bg-emerald-400 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 shadow-[0_0_40px_-8px_rgba(16,185,129,0.6)] hover:shadow-[0_0_50px_-8px_rgba(16,185,129,0.8)] transform hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-emerald-400/20;
   }
-  
+
   .section-padding {
-    @apply py-14 lg:py-20;
+    @apply py-16 lg:py-24;
   }
-  
+
   .container-custom {
     @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
   }
 
   .surface {
-    @apply bg-white border border-gray-200 rounded-3xl shadow-sm;
+    @apply bg-white/[0.04] border border-white/10 rounded-2xl backdrop-blur-xl;
+  }
+
+  .glass-card {
+    @apply rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl shadow-[0_0_60px_-20px_rgba(34,211,238,0.15)];
+  }
+
+  .accent-bar {
+    @apply h-8 w-[3px] rounded-full bg-gradient-to-b from-cyan-400 to-cyan-400/20;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-cyan-300 via-white to-violet-300 bg-clip-text text-transparent;
   }
 }
 
 @layer utilities {
   .fe-divider {
-    @apply h-px w-full bg-gradient-to-r from-transparent via-black/10 to-transparent;
-  }
-
-  .fe-divider-invert {
     @apply h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent;
   }
 
@@ -58,20 +72,26 @@
   }
 
   .text-shadow {
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
   }
-  
+
   .backdrop-blur-custom {
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
   }
 
   @keyframes shimmer {
-    0% {
-      transform: translateX(-40%);
-    }
-    100% {
-      transform: translateX(40%);
-    }
+    0% { transform: translateX(-40%); }
+    100% { transform: translateX(40%); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.8; }
   }
 }

@@ -110,29 +110,29 @@ export default function QuoteFormSection({ city, onCityChange, packageName, onCo
   }
 
   return (
-    <section id="preventivo" className="section-padding bg-white">
+    <section id="preventivo" className="section-padding">
       <div className="container-custom">
         <div className="grid lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5">
-            <div className="inline-flex items-center rounded-full border border-gray-200 bg-gray-50 px-3 py-1 text-sm text-gray-700">
+            <div className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-sm text-white/55">
               {copy.form.kicker}
             </div>
-            <h2 className="mt-4 text-3xl md:text-4xl font-semibold tracking-tight text-gray-900">
+            <h2 className="mt-4 text-3xl md:text-4xl font-semibold tracking-tight text-white">
               {copy.form.title}
             </h2>
-            <p className="mt-4 text-lg text-gray-600 leading-relaxed">
+            <p className="mt-4 text-lg text-white/55 leading-relaxed">
               {copy.form.subtitle}
             </p>
 
-            <div className="mt-6 rounded-2xl border border-gray-200 bg-gradient-to-br from-gray-50 to-white p-5">
-              <div className="text-sm font-semibold text-gray-900">{copy.form.helperTitle}</div>
-              <p className="mt-1 text-sm text-gray-600 leading-relaxed">{copy.form.helperText}</p>
+            <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+              <div className="text-sm font-semibold text-white">{copy.form.helperTitle}</div>
+              <p className="mt-1 text-sm text-white/55 leading-relaxed">{copy.form.helperText}</p>
 
               <div className="mt-4 flex flex-wrap gap-2">
                 {copy.form.quickTags.map((t) => (
                   <span
                     key={t}
-                    className="inline-flex items-center rounded-full border border-gray-200 bg-white px-3 py-1 text-xs font-medium text-gray-700"
+                    className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs font-medium text-white/55"
                   >
                     {t}
                   </span>
@@ -158,13 +158,13 @@ export default function QuoteFormSection({ city, onCityChange, packageName, onCo
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-80px' }}
               transition={{ duration: 0.5 }}
-              className="rounded-3xl border border-gray-200 bg-white shadow-xl shadow-gray-900/5"
+              className="rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl"
             >
               <div className="p-6 sm:p-8">
                 <div className="flex items-center justify-between gap-4">
                   <div>
-                    <div className="text-sm font-medium text-gray-600">{copy.form.cardTitle}</div>
-                    <div className="mt-1 text-xs text-gray-500">{copy.form.cardSubtitle}</div>
+                    <div className="text-sm font-medium text-white/55">{copy.form.cardTitle}</div>
+                    <div className="mt-1 text-xs text-white/40">{copy.form.cardSubtitle}</div>
                   </div>
                   <div className="hidden sm:flex items-center gap-2">
                     <span className="inline-flex items-center rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-100">
@@ -189,7 +189,7 @@ export default function QuoteFormSection({ city, onCityChange, packageName, onCo
 
                 <form onSubmit={onSubmit} className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4" aria-label="Preventivo in 60 secondi">
                   <div className="sm:col-span-1">
-                    <label htmlFor="name" className="block text-sm font-medium text-gray-800">
+                    <label htmlFor="name" className="block text-sm font-medium text-white/75">
                       {copy.form.fields.name}
                     </label>
                     <input
@@ -197,7 +197,7 @@ export default function QuoteFormSection({ city, onCityChange, packageName, onCo
                       id="name"
                       value={form.name}
                       onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
-                      className="mt-1 w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 shadow-sm outline-none transition focus:border-gray-400 focus:ring-4 focus:ring-gray-200"
+                      className="mt-1 w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-white outline-none transition focus:border-cyan-400/40 focus:ring-4 focus:ring-cyan-400/10"
                       placeholder={copy.form.placeholders.name}
                       autoComplete="name"
                       aria-label={copy.form.fields.name}
@@ -205,14 +205,14 @@ export default function QuoteFormSection({ city, onCityChange, packageName, onCo
                   </div>
 
                   <div className="sm:col-span-1">
-                    <label htmlFor="phone" className="block text-sm font-medium text-gray-800">
+                    <label htmlFor="phone" className="block text-sm font-medium text-white/75">
                       {copy.form.fields.phone}
                     </label>
                     <input
                       id="phone"
                       value={form.phone}
                       onChange={(e) => setForm((p) => ({ ...p, phone: e.target.value }))}
-                      className="mt-1 w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 shadow-sm outline-none transition focus:border-gray-400 focus:ring-4 focus:ring-gray-200"
+                      className="mt-1 w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-white outline-none transition focus:border-cyan-400/40 focus:ring-4 focus:ring-cyan-400/10"
                       placeholder={copy.form.placeholders.phone}
                       inputMode="tel"
                       autoComplete="tel"
@@ -221,7 +221,7 @@ export default function QuoteFormSection({ city, onCityChange, packageName, onCo
                   </div>
 
                   <div className="sm:col-span-1">
-                    <label htmlFor="city" className="block text-sm font-medium text-gray-800">
+                    <label htmlFor="city" className="block text-sm font-medium text-white/75">
                       {copy.form.fields.city}
                     </label>
                     <select
@@ -232,7 +232,7 @@ export default function QuoteFormSection({ city, onCityChange, packageName, onCo
                         setForm((p) => ({ ...p, city: v }))
                         onCityChange(v)
                       }}
-                      className="mt-1 w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 shadow-sm outline-none transition focus:border-gray-400 focus:ring-4 focus:ring-gray-200"
+                      className="mt-1 w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-white outline-none transition focus:border-cyan-400/40 focus:ring-4 focus:ring-cyan-400/10"
                       aria-label={copy.form.fields.city}
                     >
                       {copy.cities.map((c) => (
@@ -244,7 +244,7 @@ export default function QuoteFormSection({ city, onCityChange, packageName, onCo
                   </div>
 
                   <div className="sm:col-span-1">
-                    <label htmlFor="date" className="block text-sm font-medium text-gray-800">
+                    <label htmlFor="date" className="block text-sm font-medium text-white/75">
                       {copy.form.fields.date}
                     </label>
                     <input
@@ -252,20 +252,20 @@ export default function QuoteFormSection({ city, onCityChange, packageName, onCo
                       type="date"
                       value={form.date}
                       onChange={(e) => setForm((p) => ({ ...p, date: e.target.value }))}
-                      className="mt-1 w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 shadow-sm outline-none transition focus:border-gray-400 focus:ring-4 focus:ring-gray-200"
+                      className="mt-1 w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-white outline-none transition focus:border-cyan-400/40 focus:ring-4 focus:ring-cyan-400/10"
                       aria-label={copy.form.fields.date}
                     />
                   </div>
 
                   <div className="sm:col-span-2">
-                    <label htmlFor="eventType" className="block text-sm font-medium text-gray-800">
+                    <label htmlFor="eventType" className="block text-sm font-medium text-white/75">
                       {copy.form.fields.eventType}
                     </label>
                     <select
                       id="eventType"
                       value={form.eventType}
                       onChange={(e) => setForm((p) => ({ ...p, eventType: e.target.value }))}
-                      className="mt-1 w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 shadow-sm outline-none transition focus:border-gray-400 focus:ring-4 focus:ring-gray-200"
+                      className="mt-1 w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-white outline-none transition focus:border-cyan-400/40 focus:ring-4 focus:ring-cyan-400/10"
                       aria-label={copy.form.fields.eventType}
                     >
                       <option value="">{copy.form.placeholders.eventType}</option>
@@ -278,14 +278,14 @@ export default function QuoteFormSection({ city, onCityChange, packageName, onCo
                   </div>
 
                   <div className="sm:col-span-2">
-                    <label htmlFor="notes" className="block text-sm font-medium text-gray-800">
+                    <label htmlFor="notes" className="block text-sm font-medium text-white/75">
                       {copy.form.fields.notes}
                     </label>
                     <textarea
                       id="notes"
                       value={form.notes}
                       onChange={(e) => setForm((p) => ({ ...p, notes: e.target.value }))}
-                      className="mt-1 w-full min-h-[96px] rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 shadow-sm outline-none transition focus:border-gray-400 focus:ring-4 focus:ring-gray-200"
+                      className="mt-1 w-full min-h-[96px] rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-white outline-none transition focus:border-cyan-400/40 focus:ring-4 focus:ring-cyan-400/10"
                       placeholder={copy.form.placeholders.notes}
                       aria-label={copy.form.fields.notes}
                     />
@@ -300,7 +300,7 @@ export default function QuoteFormSection({ city, onCityChange, packageName, onCo
                     >
                       {status === 'submitting' ? copy.form.submitting : copy.form.submit}
                     </button>
-                    <div className="mt-3 text-center text-xs text-gray-500 leading-relaxed">
+                    <div className="mt-3 text-center text-xs text-white/40 leading-relaxed">
                       {copy.form.privacyLine}
                     </div>
                   </div>
@@ -310,9 +310,9 @@ export default function QuoteFormSection({ city, onCityChange, packageName, onCo
 
             <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3">
               {copy.form.assurancePills.map((p) => (
-                <div key={p.title} className="rounded-2xl border border-gray-200 bg-white px-4 py-3">
-                  <div className="text-sm font-semibold text-gray-900">{p.title}</div>
-                  <div className="mt-1 text-xs text-gray-600 leading-relaxed">{p.text}</div>
+                <div key={p.title} className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3">
+                  <div className="text-sm font-semibold text-white">{p.title}</div>
+                  <div className="mt-1 text-xs text-white/55 leading-relaxed">{p.text}</div>
                 </div>
               ))}
             </div>
