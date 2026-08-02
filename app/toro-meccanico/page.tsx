@@ -122,7 +122,22 @@ export default function ToroMeccanicoPage() {
       url: `${baseUrl}/toro-meccanico`,
     },
     hasOfferCatalog: offerCatalog,
-    serviceType: ['Noleggio toro meccanico', 'Noleggio last man standing', 'Attrazioni per eventi'],
+    serviceType: [
+      'Noleggio toro meccanico',
+      'Noleggio toro meccanico Milano',
+      'Noleggio last man standing',
+      'Noleggio giostre',
+      'Noleggio giostre Milano',
+      'Noleggio gonfiabili',
+      'Noleggio gonfiabili Milano',
+      'Noleggio pungiball',
+      'Noleggio carosello',
+      'Noleggio giostra a cavalli',
+      'Giostre natalizie',
+      'Noleggio pista di pattinaggio',
+      'Attrazioni per eventi',
+      'Eventi Milano',
+    ],
   }
 
   return (

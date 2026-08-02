@@ -19,8 +19,8 @@ export default function CatalogSection() {
       <div className="container-custom relative z-10">
         <SectionHeader
           kicker="Catalogo Attrazioni"
-          title="Il futuro degli eventi, a noleggio"
-          subtitle="Giostre, gonfiabili, giochi e strutture per eventi aziendali, sagre e feste private in tutta la Lombardia."
+          title="Noleggio giostre, gonfiabili e attrazioni per eventi"
+          subtitle="Toro meccanico, carosello, giostra a cavalli, pungiball, gonfiabili sportivi e giostre natalizie. Noleggio per eventi a Milano, Bergamo e tutta la Lombardia."
         />
 
         <div className="mt-8 flex flex-wrap gap-2">
