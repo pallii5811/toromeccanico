@@ -7,16 +7,11 @@ export const metadata: Metadata = {
   title: 'Noleggio Toro Meccanico Milano e Lombardia | Prezzi da 400€ - FuturoEventi',
   description:
     'Noleggio Toro Meccanico Milano, giostre, gonfiabili e pungiball per eventi. Operatore incluso, assicurazione RC. Serviamo Milano, Bergamo, Brescia, Como. Preventivo in 1 minuto.',
-  keywords:
-    'noleggio giostre Milano, toro meccanico Milano, noleggio toro meccanico Milano, giostre Bergamo noleggio, noleggio gonfiabili Milano, giostre natalizie Milano, noleggio pista di pattinaggio Milano, noleggio giostre, giostre per eventi, noleggio pungiball, pungiball, noleggio catering, giostre natalizie, pista di pattinaggio, noleggio pista di pattinaggio, bando per pista di pattinaggio, noleggio gonfiabili, gonfiabili per eventi, gonfiabili sportivi, noleggio giostre natalizie, noleggio carosello, noleggio giostra antica, giostra antica, giostra a cavalli, noleggio giostra a cavalli, giostre scenografiche, eventi Milano, toro meccanico Como, toro meccanico Bergamo, last man standing, noleggio toro meccanico eventi, toro meccanico eventi aziendali',
-  alternates: {
-    canonical: '/toro-meccanico',
-  },
   openGraph: {
     title: 'Noleggio Toro Meccanico Milano e Lombardia | Prezzi da 400€ - FuturoEventi',
     description:
       'Noleggio toro meccanico professionale a Milano, Como e Bergamo. Servizio completo con operatore e assicurazione.',
-    url: 'https://futuroeventi.it/toro-meccanico',
+    url: 'https://futuroeventi.it/',
     siteName: 'FuturoEventi',
     locale: 'it_IT',
     type: 'website',

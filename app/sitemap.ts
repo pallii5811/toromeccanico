@@ -1,21 +1,17 @@
 import type { MetadataRoute } from 'next'
+import { attrazioni } from '../data/attrazioni'
+import { BASE_URL } from '../lib/seo'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://futuroeventi.it'
-  const now = new Date()
-
+  const oggi = new Date()
   return [
-    {
-      url: `${baseUrl}/`,
-      lastModified: now,
-      changeFrequency: 'weekly',
+    { url: `${BASE_URL}/`, lastModified: oggi, changeFrequency: 'weekly', priority: 1 },
+    { url: `${BASE_URL}/toro-meccanico`, lastModified: oggi, changeFrequency: 'weekly', priority: 1 },
+    ...attrazioni.map((a) => ({
+      url: `${BASE_URL}/noleggio/${a.slug}`,
+      lastModified: oggi,
+      changeFrequency: 'monthly' as const,
       priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/toro-meccanico`,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 1,
-    },
+    })),
   ]
 }

@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
+import Link from 'next/link'
 import { catalogItems, catalogCategories, type CatalogCategory } from '../data/catalog'
 import SectionHeader from './ui/section-header'
 import FuturisticBg from './futuristic-bg'
@@ -58,6 +59,7 @@ export default function CatalogSection() {
                     : 'border-white/10 bg-white/[0.03] hover:border-cyan-400/25 hover:bg-white/[0.06] hover:shadow-[0_0_40px_-15px_rgba(34,211,238,0.2)]')
                 }
               >
+                <Link href={item.href} className="absolute inset-0 z-10" aria-label={`Noleggio ${item.name}: scheda e disponibilità`} />
                 <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
 
                 <div className={`relative ${item.featured ? 'aspect-[4/5]' : 'aspect-[3/4]'}`}>

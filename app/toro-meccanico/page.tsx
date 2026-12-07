@@ -1,12 +1,11 @@
 import type { Metadata } from 'next'
-import Script from 'next/script'
 import ToroMeccanicoLanding from '../../components/toro-meccanico-landing'
 import { copy } from '../../copy'
+import { briciole, jsonLd, organizzazioneSchema, sitoSchema } from '../../lib/seo'
 
 export const metadata: Metadata = {
   title: copy.seo.title,
   description: copy.seo.description,
-  keywords: copy.seo.keywords,
   alternates: {
     canonical: 'https://futuroeventi.it/toro-meccanico',
   },
@@ -77,7 +76,6 @@ export default function ToroMeccanicoPage() {
   }
 
   const faqSchema = {
-    '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: copy.faq.questions.map((q) => ({
       '@type': 'Question',
@@ -89,37 +87,20 @@ export default function ToroMeccanicoPage() {
     })),
   }
 
-  const localBusinessSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: 'FuturoEventi',
-    url: `${baseUrl}/toro-meccanico`,
-    telephone: copy.contact.phone,
-    email: copy.contact.email,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: copy.contact.address,
-      addressCountry: 'IT',
-    },
-    areaServed: copy.cities
-      .filter((c) => c.value !== 'Altro')
-      .map((c) => ({
-        '@type': 'AdministrativeArea',
-        name: c.value,
-      })),
-  }
-
   const serviceSchema = {
-    '@context': 'https://schema.org',
     '@type': 'Service',
+    '@id': `${baseUrl}/toro-meccanico#servizio`,
     name: 'Noleggio Toro Meccanico e Last Man Standing Lombardia',
+    url: `${baseUrl}/toro-meccanico`,
+    image: `${baseUrl}/catalog/toro-meccanico.png`,
     areaServed,
-    priceRange: '€400-€600',
-    provider: {
-      '@type': 'Organization',
-      name: 'FuturoEventi',
-      telephone: copy.contact.phone,
-      url: `${baseUrl}/toro-meccanico`,
+    provider: { '@id': `${baseUrl}/#organizzazione` },
+    offers: {
+      '@type': 'AggregateOffer',
+      lowPrice: 400,
+      highPrice: 600,
+      priceCurrency: 'EUR',
+      offerCount: 2,
     },
     hasOfferCatalog: offerCatalog,
     serviceType: [
@@ -142,13 +123,18 @@ export default function ToroMeccanicoPage() {
 
   return (
     <>
-      <Script
-        id="structured-data"
+      <script
         type="application/ld+json"
-        strategy="beforeInteractive"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify([localBusinessSchema, serviceSchema, faqSchema]),
-        }}
+        dangerouslySetInnerHTML={jsonLd([
+          organizzazioneSchema(),
+          sitoSchema(),
+          serviceSchema,
+          faqSchema,
+          briciole([
+            { nome: 'Home', url: `${baseUrl}/` },
+            { nome: 'Noleggio toro meccanico', url: `${baseUrl}/toro-meccanico` },
+          ]),
+        ])}
       />
       <ToroMeccanicoLanding />
     </>

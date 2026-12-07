@@ -117,7 +117,13 @@ export default function ToroMeccanicoLanding() {
       <footer className="border-t border-white/[0.06] py-10">
         <div className="container-custom flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-white/35">
           <div className="font-display font-bold text-gradient">FUTURO EVENTI</div>
-          <div>{copy.contact.phone} · {copy.contact.email}</div>
+          <div>
+            <a href={`tel:+${copy.contact.phone.replace(/\D/g, '')}`} className="hover:text-white">{copy.contact.phone}</a>
+            {' · '}
+            <a href={`mailto:${copy.contact.email}`} className="hover:text-white">{copy.contact.email}</a>
+            {' · '}
+            <a href="/#attrazioni" className="hover:text-white">Tutte le attrazioni</a>
+          </div>
           <div>© {new Date().getFullYear()} FuturoEventi · Tutti i diritti riservati</div>
         </div>
       </footer>
